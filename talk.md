@@ -82,9 +82,9 @@ is the only guardrail: any agent reaches any tool, and any user wears any role."
 
 > Now, there are three red flags that defines the identity problem we've seeing in Agentic Platforms and AI products in PDN, which are: prompt injection, user impersonation and secrets leakage. From the mesh perspective, there are two layers of action we can enforce to prevent this from happening.
 >
-> **[→ 1 · the L4 story]** When we configure our agentic solution, we might expect an specific workflow execution. For example, a triage agent that understands the user intention and translate it into a payment system. But, without a workload identity, every agent would be able to use every tool in this ecosystem. Which would be critical for banking use-cases.
+> **[→ 1 · the L4 story]** When we configure our agentic solution, we might expect an specific workflow execution. For example, a triage agent that understands the user intention and translate it into other agents execution. But, without a workload identity, every agent would be able to use every tool in this ecosystem. Which would be critical for banking use-cases.
 >
-> **[→ 2 · the L7 story]** However, solving this problem alone isn't enough. We may have situations where different people have access to the same agent. But, as each person have different permissions, every user will have access to the same information. Even confidential one.
+> **[→ 2 · the L7 story]** However, solving this problem alone isn't enough. We may have situations where different people have access to the same agent. If the mesh isn't configured to restrict access based on the user's identity, we will face situations where every user will have access to the same information. Even confidential one.
 >
 > **[→ 3 · the caption]** Without an AuthorizationPolicy in the mesh, the prompt is the only guardrail.
 
@@ -110,11 +110,11 @@ third-party tools. It cannot track which person initiated a request.*
 
 **Say.**
 
-> Everyone is building this: an agent picks its own tools and calls real systems through MCP. One Slack message, three platforms.
+> Most people are trying to build something like this: an agent picks its own tools and calls real systems through MCP. One Slack message, translated into three platforms.
 >
 > *[the clip runs]* Every call uses a third-party platform through service accounts, not the user who asked.
 >
-> **[step 1 · auto on the last caption, or →]** Ask Confluence who read the bank-transactions page: rovo-bot. And for whom: the platform has no idea. Complete and useless.
+> **[step 1 · auto on the last caption, or →]** See Confluence audit-trail: who read the bank-transactions page: rovo-bot. And for whom: the platform has no idea. Complete and useless.
 >
 > **[→ 2 · the traceability line]** You loose traceability every time your platform integrates with others and cannot track which person initiated a request. Istio exists to create trust between workloads that don't deserve the benefit of the doubt. Let's stretch it over this.
 

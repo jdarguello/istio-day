@@ -21,8 +21,9 @@
          N notes · R replay the current step · M reduced motion on/off · A reveal every step of the slide
          F fullscreen · B black screen · T start/stop the talk timer (Shift+T resets; it also starts by itself on the first → off the cover)
          1–9 pin the n-th hover preview of the slide (for a clicker; a click on the preview cell pins it too)
-         H bring in / take out the hidden slides (<section data-hidden>: slide 6, Reach) — out of the running order, counter, slide
-           numbers and PDF until H shows it (the deck jumps to it); H again takes it out and, standing on it, moves on to the next slide
+         H bring in / take out the hidden slides (<section data-hidden>: slide 2, Who am I?, and slide 6, Reach) — out of the running
+           order, counter, slide numbers and PDF until H shows them (the deck jumps to the next hidden slide ahead: Reach from slides
+           3–5, Who am I? from the cover); H again takes them out and, standing on one, moves on to the next slide
   URL:   #n or #n.k (slide.step; n counts the running order) · ?hidden=1 (start with the hidden slides in) · ?motion=reduce|full ·
          ?steps=all · ?print=1 (every slide as one 1280×720 page, all revealed, no motion — the PDF build; hidden slides only with
          &hidden=1) · ?check=1 (audit: overflow, small text, states, hidden slides included; used by deck/tools/render.mjs)
@@ -375,7 +376,7 @@ body.print-mode svg.dia .ln.live { animation: none; }
 </section>
 
 <!-- ══════════════ 02 · WHO AM I ══════════════ -->
-<section class="slide gradient speaker p02" data-title="Who am I?" data-time="15 s">
+<section class="slide gradient speaker p02" data-title="Who am I?" data-time="15 s" data-hidden>
   <h2 data-step="0" data-effect="drop">Who am I?</h2>
   <ul class="bio" data-step="0" data-effect="stagger">
     <li><b>InnerSource Program Lead</b> at Credicorp</li>
@@ -1886,13 +1887,17 @@ body.print-mode svg.dia .ln.live { animation: none; }
 
   function fit() { const s = Math.min(innerWidth / 1280, innerHeight / 720); deck.style.setProperty('--scale', s * 0.985); }
 
-  /* ---------- hidden slides: H brings every <section data-hidden> into the running order and goes to the first one with its
-     entry score; H again takes them out — standing on one, the deck moves on to the next visible slide (or back to the last) ---------- */
+  /* ---------- hidden slides: H brings every <section data-hidden> into the running order and goes to the next one ahead with its
+     entry score (from the cover: Who am I?; from slides 3–5: Reach); H again takes them out — standing on one, the deck moves on
+     to the next visible slide (or back to the last) ---------- */
   function toggleHidden() {
     const hid = all.filter(s => s.hasAttribute('data-hidden')); if (!hid.length) return;
     const cur = slides[i];
     showHidden = !showHidden; order();
-    if (showHidden) { i = slides.indexOf(cur); render(slides.indexOf(hid[0]), 0, { fade: true, enter: true }); return; }
+    if (showHidden) {                                                                            // the hidden slide just ahead of where you stand, else the last one behind
+      const at = all.indexOf(cur), go = hid.find(s => all.indexOf(s) > at) || hid[hid.length - 1];
+      i = slides.indexOf(cur); render(slides.indexOf(go), 0, { fade: true, enter: true }); return;
+    }
     const n = slides.indexOf(cur);
     if (n >= 0) { i = n; paint(); return; }                                                      // elsewhere: same slide, new numbering
     const after = slides.find(s => all.indexOf(s) > all.indexOf(cur));
